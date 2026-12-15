@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1117">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="description" content="Пошаговая инструкция по установке и настройке игры от Farray Seller.">
+  <title>Инструкция по установке — Farray Seller</title>
+  <style>
+    :root{
+      --bg:#0b1016;--panel:#151e28;--panel2:#101821;--line:rgba(255,255,255,.085);
+      --text:#e8edf2;--muted:#91a0ad;--blue:#66c0f4;--blue2:#338fca;
+      --orange:#f28a3b;--green:#73c7a0;--shadow:0 24px 70px rgba(0,0,0,.38)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{margin:0;min-height:100vh;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+      color:var(--text);background:radial-gradient(circle at 50% -10%,rgba(54,130,177,.17),transparent 38%),linear-gradient(145deg,#0b1016,#111a23 52%,#0a0f15)}
+    a{color:inherit}
+    .wrap{width:min(1180px,calc(100% - 36px));margin:0 auto;padding:30px 0 56px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
+    .brand{font-size:12px;letter-spacing:2px;font-weight:800;color:#dce7ef;text-decoration:none}
+    .brand span{color:var(--orange)}
+    .top-note{font-size:12px;color:#71808d}
+    .hero{position:relative;overflow:hidden;padding:34px 42px;border:1px solid var(--line);border-radius:20px;
+      background:linear-gradient(145deg,rgba(28,41,54,.97),rgba(16,24,33,.98));box-shadow:var(--shadow)}
+    .hero:before{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(102,192,244,.8),transparent)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+    .eyebrow:before{content:"";width:20px;height:2px;background:var(--orange);border-radius:2px}
+    h1{margin:13px 0 10px;font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-1.1px;font-weight:650;color:#fff}
+    .hero p{margin:0;max-width:680px;color:#9aa8b4;font-size:15px;line-height:1.7}
+    .hero-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px}
+    .pill{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(0,0,0,.15);font-size:11px;color:#aab8c4}
+    .pill strong{color:#eaf1f6}
+    .layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+    .sidebar{position:sticky;top:18px;padding:17px;border:1px solid var(--line);border-radius:15px;background:rgba(17,26,36,.88)}
+    .side-title{font-size:10px;font-weight:800;letter-spacing:1.4px;color:#6f8190;margin:2px 0 12px}
+    .nav{display:flex;flex-direction:column;gap:5px}
+    .nav a{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:9px;text-decoration:none;color:#9ba9b5;font-size:12px;transition:.18s}
+    .nav a:hover,.nav a.active{background:rgba(102,192,244,.09);color:#e9f5fc}
+    .nav b{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#202e3b;color:var(--blue);font-size:10px}
+    .content{min-width:0}
+    .section{margin-bottom:16px;padding:24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(23,33,45,.96),rgba(16,24,33,.96));box-shadow:0 12px 35px rgba(0,0,0,.13)}
+    .section-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:17px}
+    .num{flex:0 0 34px;height:34px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#285a78,#193b51);border:1px solid rgba(102,192,244,.2);color:#a9e0ff;font-size:12px;font-weight:800}
+    h2{margin:0;color:#f5f8fa;font-size:20px;line-height:1.25;font-weight:650}
+    .lead{margin:6px 0 0;color:#8f9eaa;font-size:13px;line-height:1.6}
+    h3{margin:18px 0 8px;font-size:14px;color:#e5edf3}
+    .choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+    .choice{padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.16)}
+    .choice h3{margin:0 0 7px;font-size:14px}
+    .choice p{margin:0 0 12px;color:#8998a5;font-size:12px;line-height:1.55}
+    .linkbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border-radius:8px;background:linear-gradient(135deg,#66c0f4,#338fca);color:#fff;text-decoration:none;font-size:12px;font-weight:750;box-shadow:0 6px 18px rgba(58,157,210,.16);transition:.18s}
+    .linkbtn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+    .textlink{color:var(--blue);font-size:12px;font-weight:650;text-decoration:none}
+    .textlink:hover{text-decoration:underline}
+    .steps{display:grid;gap:9px;margin:12px 0 0;padding:0;list-style:none;counter-reset:item}
+    .steps li{position:relative;padding:11px 13px 11px 42px;border-radius:10px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.045);color:#c4cdd5;font-size:13px;line-height:1.55;counter-increment:item}
+    .steps li:before{content:counter(item);position:absolute;left:12px;top:10px;width:20px;height:20px;display:grid;place-items:center;border-radius:6px;background:#23384a;color:var(--orange);font-size:10px;font-weight:800}
+    .buyer-notice{margin:0 0 16px;padding:17px 19px;border:1px solid rgba(242,138,59,.28);border-radius:14px;background:linear-gradient(145deg,rgba(74,45,28,.26),rgba(27,28,31,.7))}
+    .buyer-notice h2{margin:0 0 10px;color:#f3a66d;font-size:13px;letter-spacing:.7px}
+    .buyer-notice ul{margin:0;padding-left:19px;display:grid;gap:7px;color:#c5cdd4;font-size:12px;line-height:1.6}
+    .buyer-notice strong{color:#f0f3f6}
+    .callout{margin:14px 0;padding:12px 14px;border-radius:10px;border:1px solid rgba(242,138,59,.18);background:rgba(242,138,59,.07)}
+    .callout strong{display:block;margin-bottom:4px;color:#f3a66d;font-size:10px;letter-spacing:1px}
+    .callout p{margin:0;color:#b5c0c9;font-size:12px;line-height:1.55}
+    .info{border-color:rgba(102,192,244,.17);background:rgba(102,192,244,.055)}
+    .info strong{color:var(--blue)}
+    .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+    figure{margin:0;padding:9px;border:1px solid rgba(255,255,255,.07);border-radius:11px;background:rgba(0,0,0,.2);min-width:0}
+    figure img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;border-radius:6px;background:#0a0f14}
+    .update-shot{width:min(100%,300px);margin:10px 0 0}.update-shot img{width:100%;height:auto;max-height:none}
+    figcaption{padding:8px 3px 1px;color:#758694;font-size:10px;line-height:1.45;text-align:center}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .tab{border:1px solid var(--line);border-radius:8px;background:#111b25;color:#93a3b0;padding:9px 13px;font-size:12px;font-weight:700;cursor:pointer}
+    .tab.active{border-color:rgba(102,192,244,.38);background:rgba(102,192,244,.12);color:#eaf7ff}
+    .tab-panel{display:none}.tab-panel.active{display:block}
+    .download-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:10px 0}.archive-note{color:#8998a5;font-size:12px}
+    .footer{padding:25px 10px 0;text-align:center;color:#596875;font-size:11px}
+    .footer strong{display:block;margin-bottom:7px;color:#aab8c4;letter-spacing:2px}.footer-brand{text-decoration:none}.footer-brand:hover strong{color:var(--blue)}
+    .backtop{display:inline-block;margin-top:10px;color:#7e9db2;text-decoration:none}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static}.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.choice-grid{grid-template-columns:1fr}}
+    @media(max-width:560px){.wrap{width:min(100% - 22px,1180px);padding-top:15px}.hero{padding:28px 22px}.section{padding:18px 15px}.nav{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr}.top-note{display:none}h2{font-size:18px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar"><a class="brand" href="https://playerok.com/profile/Farray" target="_blank" rel="noopener" aria-label="Farray Seller — профиль на Playerok">FARRAY <span>SELLER</span></a></div>
+    <header class="hero" id="top">
+      <div class="eyebrow">ПОШАГОВАЯ ИНСТРУКЦИЯ</div>
+      <h1>Установка игры</h1>
+      <p>Следуйте этапам по порядку: от загрузки файлов игры до подготовки шейдеров и запуска.</p>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="side-title">СОДЕРЖАНИЕ</div>
+        <nav class="nav" id="nav">
+          <a href="#download"><b>01</b> Загрузка игры</a>
+          <a href="#launcher"><b>02</b> Лаунчер</a>
+          <a href="#components"><b>03</b> Настройки и компоненты</a>
+          <a href="#settings"><b>04</b> Настройки под ПК</a>
+          <a href="#start"><b>05</b> Подготовка и запуск</a>
+          <a href="#voice"><b>06</b> Русская озвучка</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <section class="buyer-notice" aria-label="Важная информация для покупателя">
+          <h2>ВАЖНО — ПРОЧИТАЙТЕ ПЕРЕД НАЧАЛОМ</h2>
+          <ul>
+            <li>Попытки обмана, нажатие кнопки «Проблема» или игнорирование инструкции — основания для внесения в ЧС.</li>
+            <li>В случае выявления нарушений <strong>доступ будет заблокирован по железу</strong>, а информация о нарушении передана в поддержку.</li>
+            <li><strong>Не пытайтесь хитрить.</strong> Все подобные ситуации фиксируются.</li>
+            <li><strong>Важно:</strong> товар предназначен исключительно для личного использования. <strong>Перепродажа запрещена.</strong></li>
+          </ul>
+        </section>
+        <section class="section" id="download">
+          <div class="section-head"><div class="num">01</div><div><h2>Скачайте файлы игры</h2><p class="lead">Выберите только одну раздачу. Скачивать все три не нужно. Если файлы игры у вас уже есть, сразу переходите к следующему этапу.</p></div></div>
+          <div class="choice-grid">
+            <article class="choice"><h3>GoFrag</h3><p>В торрент-клиенте выберите только папку <b>Game</b>, а галочку с <b>Launcher</b> снимите. Установка не нужна — после загрузки просто поместите папку в удобное место. В пути к папке не должно быть русских букв.</p><a class="linkbtn" href="https://cloud.mail.ru/public/JG8u/vJEgS7JWi" target="_blank" rel="noopener">Раздача GoFrag ↗</a></article>
+            <article class="choice"><h3>Igruha</h3><p>После загрузки запустите <b>Setup.exe</b> и установите игру в нужное место. Русская озвучка от MGV-Dubbing — по желанию. Если она не нужна, не скачивайте <b>rus-voice.bin</b> (37 ГБ). Для установки потребуется около 400 ГБ.</p><a class="linkbtn" href="https://cloud.mail.ru/public/GkB2/ZVK5MkEa8" target="_blank" rel="noopener">Раздача Igruha ↗</a></article>
+            <article class="choice"><h3>FitGirl</h3><p>После загрузки запустите <b>Setup.exe</b> и установите игру в нужное место. Для установки потребуется около 400 ГБ.</p><a class="linkbtn" href="https://cloud.mail.ru/public/BuLH/RuCfuQrG7" target="_blank" rel="noopener">Раздача FitGirl ↗</a></article>
+          </div>
+          <div class="gallery">
+            <figure><img src="assets/image1.png" alt="Раздача GoFrag" loading="lazy"><figcaption>GoFrag — оставьте выбранной только папку Game</figcaption></figure>
+            <figure><img src="assets/image2.png" alt="Раздача Igruha" loading="lazy"><figcaption>Igruha — состав файлов раздачи</figcaption></figure>
+            <figure><img src="assets/image3.png" alt="Раздача FitGirl" loading="lazy"><figcaption>FitGirl — состав файлов раздачи</figcaption></figure>
+          </div>
+          <div class="callout info"><strong>МОЖНО ВЫБРАТЬ ДРУГУЮ РАЗДАЧУ</strong><p>Файлы игры можно скачать и из любого другого источника. Необязательно использовать только перечисленные варианты.</p></div>
+          <h3>Инструкция по скачиванию через торрент</h3>
+          <p class="lead">Все три раздачи скачиваются через торрент. Сначала выберите одну раздачу и скачайте её торрент-файл.</p>
+          <ol class="steps">
+            <li>Если торрент-клиент ещё не установлен, скачайте и установите одну из программ:
+              <div class="download-row">
+                <a class="linkbtn" href="https://cloud.mail.ru/public/NrSs/MA4BkgWqS" target="_blank" rel="noopener">Скачать uTorrent ↗</a>
+                <a class="linkbtn" href="https://cloud.mail.ru/public/gs2x/vpVnNhWwg" target="_blank" rel="noopener">Скачать qBittorrent ↗</a>
+              </div>
+            </li>
+            <li>Откройте торрент-файл выбранной раздачи в установленном клиенте.</li>
+            <li>Дождитесь полной загрузки файлов. Дальнейшие действия зависят от выбранной раздачи: GoFrag — разместите папку Game в удобном месте; Igruha и FitGirl — запустите Setup.exe и установите игру.</li>
+          </ol>
+        </section>
+
+        <section class="section" id="launcher">
+          <div class="section-head"><div class="num">02</div><div><h2>Скачайте лаунчер и укажите папку с игрой</h2><p class="lead">Выберите один из двух лаунчеров. После установки или распаковки откройте его и укажите расположение файлов игры.</p></div></div>
+          <div class="tabs" role="tablist" aria-label="Выбор лаунчера">
+            <button class="tab active" type="button" data-tab="vodka" role="tab" aria-selected="true">VODKA v0.7.1</button>
+            <button class="tab" type="button" data-tab="tequila" role="tab" aria-selected="false">Tequila v0.2.0</button>
+          </div>
+          <div class="tab-panel active" id="panel-vodka">
+            <p class="lead">VODKA — лаунчер на базе слоя совместимости с Xbox Series. Он ориентирован на повышение частоты кадров, стабильность видеопамяти и упрощение настройки ПК.</p>
+            <p class="lead">Скачайте VODKA и установите лаунчер через Setup.</p>
+            <a class="linkbtn" href="https://cloud.mail.ru/public/Dp3B/QWy5YtjRj" target="_blank" rel="noopener">Скачать VODKA ↗</a>
+            <div class="callout info">
+              <strong>КАК ПРОВЕРИТЬ ОБНОВЛЕНИЯ VODKA</strong>
+              <p>Проверяйте, не предлагает ли лаунчер обновление. Если появилась кнопка «Обновить до v…», нажмите её и дождитесь завершения обновления. На скриншоте показан пример обновления до v0.7.1.</p>
+              <figure class="update-shot"><img src="assets/vodka-update.png" alt="Кнопка обновления VODKA до версии 0.7.1" loading="lazy"><figcaption>VODKA — уведомление о доступном обновлении</figcaption></figure>
+            </div>
+            <div class="gallery">
+              <figure><img src="assets/image4.png" alt="Интерфейс лаунчера VODKA" loading="lazy"><figcaption>Интерфейс лаунчера VODKA</figcaption></figure>
+              <figure><img src="assets/image5.png" alt="Файл VODKA-Setup" loading="lazy"><figcaption>Установочный файл VODKA-Setup</figcaption></figure>
+            </div>
+          </div>
+          <div class="tab-panel" id="panel-tequila">
+            <p class="lead">Tequila — лаунчер на базе слоя совместимости DirectX 12, созданный на основе форков VODKA и larp. В описании проекта акцент сделан на стабильность, ровный график времени кадра и снижение микрофризов. По сути, это модифицированная версия VODKA.</p>
+            <p class="lead">Скачайте архив Tequila, распакуйте его в любое место и запустите <b>tequila-launcher</b>. Для распаковки используйте WinRAR.</p>
+            <div class="download-row">
+              <a class="linkbtn" href="https://cloud.mail.ru/public/n8Du/Ef9YfWSEX" target="_blank" rel="noopener">Скачать Tequila ↗</a>
+              <span class="archive-note">Для распаковки архива используйте <a class="textlink" href="https://cloud.mail.ru/public/KTnZ/HGdaypNZR" target="_blank" rel="noopener">WinRAR</a>.</span>
+            </div>
+            <div class="callout info">
+              <strong>КАК ПРОВЕРИТЬ ВЕРСИЮ TEQUILA</strong>
+              <p>Текущая версия лаунчера отображается в верхней панели. На скриншоте показан пример v0.2.0. Сравните её с версией в актуальной инструкции. Если вышла новая версия, скачайте свежий архив по ссылке выше, распакуйте его и запускайте tequila-launcher из новой папки.</p>
+              <figure class="update-shot"><img src="assets/tequila-version.png" alt="Номер версии Tequila в верхней панели" loading="lazy"><figcaption>Tequila — номер установленной версии в верхней панели</figcaption></figure>
+            </div>
+            <div class="gallery">
+              <figure><img src="assets/image7.png" alt="Файл tequila-launcher" loading="lazy"><figcaption>После распаковки запустите tequila-launcher</figcaption></figure>
+              <figure><img src="assets/image6.png" alt="Интерфейс лаунчера Tequila" loading="lazy"><figcaption>Интерфейс лаунчера Tequila</figcaption></figure>
+            </div>
+          </div>
+          <div class="callout info"><strong>УКАЖИТЕ ПАПКУ С ИГРОЙ</strong><p>После запуска лаунчера выберите папку, в которой находится файл <b>game_scarlett_master.exe</b>. На примере ниже показано, как выглядит нужный файл и папка с игрой.</p></div>
+          <div class="gallery">
+            <figure><img src="assets/image8.png" alt="Имя исполняемого файла игры" loading="lazy"><figcaption>В папке должен находиться game_scarlett_master.exe</figcaption></figure>
+            <figure><img src="assets/image9.png" alt="Папка с файлами игры" loading="lazy"><figcaption>Пример папки с файлами игры</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="section" id="components">
+          <div class="section-head"><div class="num">03</div><div><h2>Проверьте настройки и установите компоненты</h2><p class="lead">После запуска обязательно проверьте настройки лаунчера. Примените рекомендации и установите все компоненты, которые он предлагает, чтобы игра работала стабильно.</p></div></div>
+          <h3>Где находятся нужные разделы</h3>
+          <p class="lead">На скриншотах отмечены оба нужных раздела в каждом лаунчере: раздел для настройки параметров ПК и раздел с компонентами.</p>
+          <div class="gallery">
+            <figure><img src="assets/image13.png" alt="В VODKA выделены Настройка ПК и Компоненты" loading="lazy"><figcaption>VODKA — «Настройка ПК» и «Компоненты»</figcaption></figure>
+            <figure><img src="assets/image14.png" alt="В Tequila выделены PC Setup и Runtimes" loading="lazy"><figcaption>Tequila — «PC Setup» и «Runtimes»</figcaption></figure>
+          </div>
+          <div class="callout info"><strong>ПРОВЕРЬТЕ РЕКОМЕНДАЦИИ ЛАУНЧЕРА</strong><p>После запуска проверьте рекомендации выбранного лаунчера и установите все компоненты, которые он предлагает.</p></div>
+          <figure><img src="assets/image12.png" alt="Рекомендация лаунчера установить компонент" loading="lazy"><figcaption>Пример компонента, который лаунчер предлагает установить</figcaption></figure>
+          <div class="gallery">
+            <figure><img src="assets/image10.png" alt="Пример раздела настройки ПК в VODKA" loading="lazy"><figcaption>VODKA — пример раздела «Настройка ПК»</figcaption></figure>
+            <figure><img src="assets/image11.png" alt="Пример раздела PC Setup в Tequila" loading="lazy"><figcaption>Tequila — пример раздела «PC Setup»</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="section" id="settings">
+          <div class="section-head"><div class="num">04</div><div><h2>Выберите настройки под свой компьютер</h2><p class="lead">После проверки компонентов перейдите к настройкам и подберите параметры под характеристики своего ПК. Ниже — примеры настроек.</p></div></div>
+          <div class="gallery">
+            <figure><img src="assets/image15.png" alt="Пример настроек VODKA" loading="lazy"><figcaption>Пример настроек VODKA</figcaption></figure>
+            <figure><img src="assets/image16.png" alt="Пример настроек Tequila" loading="lazy"><figcaption>Пример настроек Tequila</figcaption></figure>
+          </div>
+          <div class="callout info"><strong>ВАЖНО</strong><p>Скриншоты показывают пример. Необязательно повторять все значения — тестируйте параметры и подбирайте стабильные настройки под своё железо.</p></div>
+        </section>
+
+        <section class="section" id="start">
+          <div class="section-head"><div class="num">05</div><div><h2>Подготовьте шейдеры и запустите игру</h2><p class="lead">Когда всё настроено и вы готовы запускать игру, обязательно выполните эти действия по порядку.</p></div></div>
+          <ol class="steps">
+            <li>Нажмите «Подготовить шейдеры» в VODKA или «Prepare Shaders» в Tequila.
+              <div class="gallery">
+                <figure><img src="assets/image17.png" alt="Нижняя панель VODKA с подготовкой шейдеров и запуском игры" loading="lazy"><figcaption>VODKA</figcaption></figure>
+                <figure><img src="assets/image18.png" alt="Панель Tequila с кнопками Play и Prepare Shaders" loading="lazy"><figcaption>Tequila</figcaption></figure>
+              </div>
+            </li>
+            <li>После подготовки шейдеров нажмите «Играть» (Play), чтобы запустить игру.</li>
+            <li>После запуска игры может появиться компиляция шейдеров. Если она началась, дождитесь её полного завершения.
+              <figure style="margin-top:10px"><img src="assets/image19.png" alt="Компиляция шейдеров в игре" loading="lazy"><figcaption>Пример компиляции шейдеров в игре</figcaption></figure>
+            </li>
+          </ol>
+          <div class="callout"><strong>ПРИ ПОСЛЕДУЮЩИХ ЗАПУСКАХ</strong><p>При следующих запусках игры компиляция шейдеров также может появиться. Если появится — дождитесь её полного завершения.</p></div>
+          <p class="lead">Настройки можно менять и тестировать — подбирайте стабильные параметры под свой компьютер.</p>
+        </section>
+
+        <section class="section" id="voice">
+          <div class="section-head">
+            <div class="num">06</div>
+            <div>
+              <h2>Русская озвучка от MGV-Dubbing</h2>
+              <p class="lead">Дополнительно можно установить русскую озвучку — нейросетевой дубляж MGV-Dubbing. Установка необязательная: если хотите оставить оригинальную английскую озвучку, просто пропустите этот раздел.</p>
+            </div>
+          </div>
+
+          <div class="callout info">
+            <strong>СОСТАВ РУССКОЙ ОЗВУЧКИ</strong>
+            <p>Более 1,7 млн реплик всего, в том числе около 1 млн переговоров полицейских по рации.</p>
+          </div>
+          <div class="choice-grid">
+            <article class="choice"><h3>129 000</h3><p>сюжетных реплик</p></article>
+            <article class="choice"><h3>400 000</h3><p>реплик прохожих</p></article>
+            <article class="choice"><h3>130 000</h3><p>реплик из мини-игр и других активностей</p></article>
+          </div>
+          <div class="download-row">
+            <a class="linkbtn" href="https://cloud.mail.ru/public/SoVk/mYmHoaGS5" target="_blank" rel="noopener">Скачать русскую озвучку ↗</a>
+          </div>
+
+          <h3>Установка</h3>
+          <ol class="steps">
+            <li>Скачайте основную PC-версию игры.</li>
+            <li>Перед заменой файлов сделайте резервные копии оригинальных файлов из папки игры — список ниже.</li>
+            <li>Откройте архив русской озвучки и скопируйте папку <b>Game</b> из <code>Grand_Theft_Auto_VI_RUS_VOICE_DUB</code> в папку с игрой, согласившись на замену всех 5 файлов.</li>
+          </ol>
+
+          <div class="callout">
+            <strong>ВАЖНО — СДЕЛАЙТЕ РЕЗЕРВНЫЕ КОПИИ</strong>
+            <p>Перед заменой обязательно сохраните оригинальные файлы. Это позволит при необходимости вернуть английскую озвучку.</p>
+          </div>
+          <ul class="steps">
+            <li><code>\Game\audio.rpf</code></li>
+            <li><code>\Game\data.rpf</code></li>
+            <li><code>\Game\pack\shared_minigame000\shared_minigame000.rpf</code></li>
+            <li><code>\Game\pack\story000\story000.rpf</code></li>
+            <li><code>\Game\pack\story000_restofworld\story000_restofworld.rpf</code></li>
+          </ul>
+          <div class="callout info">
+            <strong>КАТСЦЕНЫ</strong>
+            <p>В озвучку также входят 590 катсцен, состоящих из 15 200 реплик.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <footer class="footer"><a href="https://playerok.com/profile/Farray" target="_blank" rel="noopener" class="footer-brand"><strong>FARRAY SELLER</strong></a>Спасибо за покупку! Желаем приятной игры.<br><a class="backtop" href="#top">↑ Наверх</a></footer>
+  </div>
+  <script>
+    document.querySelectorAll(".tab").forEach(button=>{
+      button.addEventListener("click",()=>{
+        document.querySelectorAll(".tab").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-selected","false")});
+        document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active"));
+        button.classList.add("active");button.setAttribute("aria-selected","true");
+        document.getElementById("panel-"+button.dataset.tab).classList.add("active");
+      });
+    });
+    const sections=[...document.querySelectorAll(".section")];
+    const navLinks=[...document.querySelectorAll(".nav a")];
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          navLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+entry.target.id));
+        }
+      });
+    },{rootMargin:"-20% 0px -65% 0px"});
+    sections.forEach(section=>observer.observe(section));
+  </script>
+</body>
+</html>
